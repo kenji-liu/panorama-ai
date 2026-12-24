@@ -248,6 +248,16 @@
      "yawOffset": 0.0,
      "isPrivate": false,
      "grp": "里嶺大橋上游"
+    },
+    {
+     "id": "ep-LsLFX",
+     "year": 115,
+     "month": 11,
+     "note": "115/11/24 里嶺大橋上游",
+     "src": "/data/assets/LsLFX.jpg",
+     "yawOffset": 0.0137,
+     "isPrivate": false,
+     "grp": "里嶺大橋上游"
     }
    ]
   },
@@ -550,6 +560,16 @@
      "yawOffset": 0.0,
      "isPrivate": false,
      "grp": "萬丹堰／固床工下游"
+    },
+    {
+     "id": "ep-LsLFm",
+     "year": 115,
+     "month": 11,
+     "note": "115/11/24 萬丹堰下游",
+     "src": "/data/assets/LsLFm.jpg",
+     "yawOffset": -1.0157,
+     "isPrivate": false,
+     "grp": "萬丹堰／固床工下游-1151124"
     }
    ]
   },
@@ -673,6 +693,27 @@
      "yawOffset": 0.0,
      "isPrivate": false,
      "grp": "里港大橋下游-乙"
+    }
+   ]
+  },
+  {
+   "id": "pt-07",
+   "kind": "geo",
+   "name": "萬大橋上游",
+   "note": "來源：Kuula（kenji700808）",
+   "isPrivate": false,
+   "lat": 22.603281,
+   "lon": 120.434212,
+   "epochs": [
+    {
+     "id": "ep-LsLFF",
+     "year": 115,
+     "month": 11,
+     "note": "115/11/24 萬大橋上游",
+     "src": "/data/assets/LsLFF.jpg",
+     "yawOffset": 0.0,
+     "isPrivate": false,
+     "grp": "萬大橋上游"
     }
    ]
   }

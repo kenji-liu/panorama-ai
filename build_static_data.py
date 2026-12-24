@@ -103,15 +103,20 @@ def main():
     # 清單與圖檔優先讀下載資料夾；下載的檔案刪掉後，清單改用 kuula_fetch.py 內建的對照表、
     # 圖檔改用專案內 data/assets 的備份，所以下載資料夾的檔案可以安全刪除。
     manifest = os.path.join(args.dir, "kuula_manifest.json")
-    if os.path.exists(manifest):
-        items = json.load(open(manifest, encoding="utf-8-sig"))
-    else:
-        from kuula_fetch import ROWS
-        items = []
-        for row in ROWS:
-            pid, _uuid, lat, lng, title = row.split("|", 4)
-            items.append({"id": pid, "title": title,
+    items = json.load(open(manifest, encoding="utf-8-sig")) if os.path.exists(manifest) else []
+    try:
+        from kuula_fetch import ROWS  # 對照表可能比下載資料夾的清單新，補上缺少的
+    except ImportError:
+        ROWS = []
+    known, extra = {it["id"] for it in items}, []
+    for row in ROWS:
+        pid, _uuid, lat, lng, title = row.split("|", 4)
+        if pid not in known:
+            extra.append({"id": pid, "title": title,
                           "lat": float(lat) if lat else None, "lng": float(lng) if lng else None})
+    items = items + extra
+    if not items:
+        raise SystemExit("找不到照片清單（kuula_manifest.json 或 kuula_fetch.py）")
     os.makedirs(ASSETS, exist_ok=True)
 
     groups, skipped = {}, []
